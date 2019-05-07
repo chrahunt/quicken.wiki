@@ -1,4 +1,4 @@
-Each test has a set of benchmarks that run to test (currently):
+Each build has a set of benchmarks that run to test (currently):
 
 ```
 -------------------------------------------------------------------------------------------- benchmark: 8 tests -------------------------------------------------------------------------------------------
