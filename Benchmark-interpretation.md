@@ -40,16 +40,16 @@ What is the average time that importing `quicken` will add to my app? `mean(test
 
 What is the average time that using `quicken` will add to my app on incompatible platforms? `mean(test_quicken_bypass_time) - mean(test_python_program_time)`
 
-What is the expected time-to-user-code when using `quicken` on a compatible platform? `avg(test_quicken_start_after_first_time)` - this is expected to be the same regardless of setup or number of modules
+What is the expected time-to-user-code when using `quicken` on a compatible platform? `mean(test_quicken_start_after_first_time)` - this is expected to be the same regardless of setup or number of modules
 
-What is the expected overhead of using `quicken` for process start the first time? `avg(test_quicken_start_first_time) - avg(test_python_program_time)`
+What is the expected overhead of using `quicken` for process start the first time? `mean(test_quicken_start_first_time) - mean(test_python_program_time)`
 
 Possible areas of improvement:
 
 1. `test_quicken_server_import_time - test_quicken_cli_import_time` - time we spend importing things not used in client
-2. `test_quicken_start_first_time - (test_python_program_time + test_quicken_server_import_time)` - overhead of starting and connecting to server not taken up by script or server imports/module initialization
+1. `test_quicken_start_first_time - (test_python_program_time + test_quicken_server_import_time)` - overhead of starting and connecting to server not taken up by script or server imports/module initialization
 
 Benchmark shortcomings:
 
-1. `quicken-` - Assumes an application with a static 100ms import time with no overlap with required `quicken` imports
-1. `quicken+` - Some amount of time for an application's imports will be taken by filesystem access, which would be less on re-invocation like this benchmark due to OS-level caching
+1. (makes test look bad) - Assumes an application with a static 100ms import time with no overlap with required `quicken` imports
+1. (makes test look good) - Some amount of time for an application's imports will be taken by filesystem access, which would be less on re-invocation like this benchmark due to OS-level caching
